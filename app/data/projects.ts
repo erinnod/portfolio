@@ -106,4 +106,23 @@ export const PROJECTS: readonly Project[] = [
       ],
     },
   },
+  {
+    no: "05",
+    title: "Bench: eBay deal finder",
+    via: "Next.js · Supabase · OpenRouter · Hermes Agent · Raspberry Pi",
+    node: { title: "Bench deal finder", via: "Next.js · Supabase · Hermes · Pi" },
+    status: "running",
+    summary:
+      "Finds underpriced faulty electronics on eBay UK for a refurb side business. Every hour a Raspberry Pi runs about 50 searches, a vision model reads each shortlisted listing's text and photos for faults and red flags, and the deal calculator prices the repair against a sold-price guide. Good deals reach Telegram with a ready-to-send question for the seller.",
+    steps: ["Hourly eBay search", "AI reads text + photos", "Code prices the deal", "Telegram alert"],
+    link: { label: "Code on GitHub", href: "https://github.com/erinnod/bench" },
+    notes: {
+      title: "The AI reads, the code decides",
+      items: [
+        "The model only reports what a listing states or shows. Every price and verdict comes from the tested deal calculator.",
+        "Alerts are a delivery handshake: a batch only counts as sent once delivery is confirmed, so a failed send repeats instead of vanishing.",
+        "Money is whole pence end to end and each fact is stored once, so profit, cash and stock are derived and can't double count.",
+      ],
+    },
+  },
 ];

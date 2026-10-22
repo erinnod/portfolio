@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { PROJECTS, STATUS_TONE } from "./projects.ts";
 import { SCENES } from "../lib/timeline.ts";
 
-test("four projects numbered 01–04", () => {
-  assert.deepEqual(PROJECTS.map((p) => p.no), ["01", "02", "03", "04"]);
+test("five projects numbered 01–05", () => {
+  assert.deepEqual(PROJECTS.map((p) => p.no), ["01", "02", "03", "04", "05"]);
 });
 
 test("only built work is on the canvas: the RAG assistant and multi-agent outreach are still on Erin's todo list", () => {
@@ -12,19 +12,34 @@ test("only built work is on the canvas: the RAG assistant and multi-agent outrea
 });
 
 test("every project appears in exactly one scene", () => {
-  assert.deepEqual([...SCENES.flat()].sort(), [0, 1, 2, 3]);
+  assert.deepEqual([...SCENES.flat()].sort(), [0, 1, 2, 3, 4]);
 });
 
-test("statuses match PRODUCT.md as of 2026-10-01", () => {
+test("statuses match PRODUCT.md as of 2026-10-22", () => {
   const byTitle = Object.fromEntries(PROJECTS.map((p) => [p.title, p.status]));
   assert.equal(byTitle["Figma → spec agent"], "shipped");
   assert.equal(byTitle["Shopify product automation"], "live");
   assert.equal(byTitle["Life-OS"], "running");
   assert.equal(byTitle["ASP.NET → Hono migration"], "shipped");
+  assert.equal(byTitle["Bench: eBay deal finder"], "running");
 });
 
-test("no project links to a repo visitors can't open (both old links were private and 404ed)", () => {
-  assert.deepEqual(PROJECTS.flatMap((p) => (p.link ? [p.link.href] : [])), []);
+test("only public repos are linked (both old links were private and 404ed; bench was made public 2026-10-22)", () => {
+  assert.deepEqual(PROJECTS.flatMap((p) => (p.link ? [p.link.href] : [])), ["https://github.com/erinnod/bench"]);
+});
+
+test("Bench leads with the agent loop and keeps the setup off the page", () => {
+  const b = PROJECTS.find((p) => p.no === "05")!;
+  assert.equal(b.status, "running");
+  assert.match(b.via, /OpenRouter/);
+  assert.match(b.summary, /photos/);
+  assert.match(b.summary, /Telegram/);
+  assert.ok(b.steps.length <= 5);
+  assert.ok(b.notes && b.notes.items.length <= 3);
+  // No live app URL (it's sign-in only), secrets, chat ids or Pi details.
+  for (const text of [b.summary, b.via, ...b.steps, ...(b.notes?.items ?? [])]) {
+    assert.doesNotMatch(text, /vercel\.app|\d+\.\d+\.\d+\.\d+|secret|token|chat id|crontab|ssh/i);
+  }
 });
 
 test("no project status spends the signal orange (reserved for live wires and the primary action)", () => {
