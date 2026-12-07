@@ -10,7 +10,7 @@ const hanken = Hanken_Grotesk({
   display: "swap",
 });
 
-const TITLE = "Erin Nodland — AI workflows that ship";
+const TITLE = "Erin Nodland · AI workflows that ship";
 const DESCRIPTION =
   "Software developer at Shoothill building AI agents and automation workflows that run in production.";
 

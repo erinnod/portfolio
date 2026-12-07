@@ -189,7 +189,7 @@ function Solo({ project, t, headingId, inStage }: { project: Project; t: number;
 }
 
 /**
- * `inStage`: rendered inside the live sticky stage, so keep clear of its chrome — the status line across the
+ * `inStage`: rendered inside the live sticky stage, so keep clear of its chrome: the status line across the
  * top and, on phones, the jump rail down the right edge. `idPrefix` keeps heading ids unique when the static
  * copy of the run is also in the DOM.
  */
