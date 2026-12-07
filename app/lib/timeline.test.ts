@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   CONTACT_START, OVER, SCN, SCENES, TRIGGER,
   sceneAt, camera, fitScale, nodeCenter, nodeState, wireProgress,
-  panelOpen, finishOpen, railTargets, railIndex, beadAt, statusLine, local, nodeTarget, contactTarget,
+  panelOpen, finishOpen, HAS_MORE, MORE_H, moreTop, WORLD_H, railTargets, railIndex, beadAt, statusLine, local, nodeTarget, contactTarget,
 } from "./timeline.ts";
 
 const DESK = { w: 1440, h: 900 };
@@ -149,4 +149,14 @@ test("statusLine narrates the run", () => {
 
 test("the node column is centred on the trigger → Contact line", () => {
   near((nodeCenter(0).y + nodeCenter(SCENES.flat().length - 1).y) / 2, TRIGGER.y);
+});
+
+test("the More work card sits in the slot under the last node, inside the world and the phone overview", () => {
+  if (!HAS_MORE) return;
+  assert.ok(moreTop() + MORE_H + 8 <= WORLD_H, "card runs off the world");
+  for (const v of [PHONE, PHONE_SHORT]) {
+    const c = camera(0.1, v);
+    const bottom = c.y + (moreTop() + MORE_H + 8) * c.scale; // + the stacked edges under the card
+    assert.ok(bottom <= v.h - 8, `card bottom ${bottom.toFixed(0)} leaves the ${v.w}x${v.h} stage`);
+  }
 });

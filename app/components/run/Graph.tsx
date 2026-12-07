@@ -1,7 +1,7 @@
 import NodeCard from "./NodeCard";
-import { RUN_PROJECTS } from "../../data/projects";
+import { MORE_PROJECTS, RUN_PROJECTS } from "../../data/projects";
 import {
-  WORLD_H, WORLD_W, activeIds, beadAt, contactLit, inWirePath, inWireProgress,
+  HAS_MORE, MORE_H, WORLD_H, WORLD_W, moreTop, activeIds, beadAt, contactLit, inWirePath, inWireProgress,
   nodeState, outWirePath, wireProgress, type Camera,
 } from "../../lib/timeline";
 
@@ -11,6 +11,37 @@ function Wire({ d, drawn }: { d: string; drawn: number }) {
       <path d={d} fill="none" stroke="var(--line)" strokeWidth={3} />
       <path d={d} fill="none" stroke="var(--ink)" strokeWidth={3} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - drawn} />
     </>
+  );
+}
+
+/**
+ * The unfeatured projects, folded into one card under the node column: two offset edges read as a stack of
+ * collapsed nodes. It isn't part of the run (no wires, no state); it links down to the More work list.
+ */
+function MoreCard({ inert }: { inert: boolean }) {
+  const n = MORE_PROJECTS.length;
+  const names = MORE_PROJECTS.map((p) => p.node?.title ?? p.title).join(" · ");
+  return (
+    <a
+      href="#more-work"
+      tabIndex={inert ? -1 : undefined}
+      aria-label={`More work: ${n} more ${n === 1 ? "project" : "projects"} below`}
+      className="group absolute left-130 w-85 cursor-pointer"
+      style={{ top: moreTop(), height: MORE_H }}
+    >
+      <span aria-hidden="true" className="absolute inset-x-4 -bottom-2 h-full rounded-xl border-2 border-ink/40 bg-paper" />
+      <span aria-hidden="true" className="absolute inset-x-2 -bottom-1 h-full rounded-xl border-2 border-ink/70 bg-paper" />
+      <span className="relative flex h-full items-center gap-3 rounded-xl border-2 border-ink bg-paper px-3.5 text-ink shadow-[0_10px_24px_-16px_rgba(30,31,36,0.45)] transition-transform duration-300 group-hover:-translate-y-0.5">
+        <span aria-hidden="true" className="inline-flex h-8 min-w-8 shrink-0 items-center justify-center rounded-[9px] bg-ink px-1.5 text-sm font-extrabold text-paper">
+          +{n}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-extrabold leading-tight">More work</span>
+          <span className="block truncate text-xs text-muted">{names}</span>
+        </span>
+        <span aria-hidden="true" className="shrink-0 text-lg font-extrabold">↓</span>
+      </span>
+    </a>
   );
 }
 
@@ -82,6 +113,8 @@ export default function Graph({
           href={nodeHref?.(i)}
         />
       ))}
+
+      {HAS_MORE && <MoreCard inert={!!nodeHref} />}
 
       {onSelectContact ? (
         <button type="button" data-contact className={contactClass} onClick={onSelectContact} aria-label="Get in touch">

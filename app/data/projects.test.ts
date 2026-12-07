@@ -21,8 +21,9 @@ test("the status line names each node by its own number", () => {
   assert.equal(statusLine(OVER), `Executing node ${RUN_PROJECTS[0].no}`);
 });
 
-test("the canvas holds at most seven nodes (an eighth runs off the 860-high world)", () => {
-  assert.ok(RUN_PROJECTS.length <= 7, `${RUN_PROJECTS.length} featured`);
+test("the canvas holds at most seven slots, the More work card included (an eighth runs off the 860-high world)", () => {
+  const slots = RUN_PROJECTS.length + (MORE_PROJECTS.length > 0 ? 1 : 0);
+  assert.ok(slots <= 7, `${RUN_PROJECTS.length} featured + More work card`);
 });
 
 test("statuses match PRODUCT.md as of 2026-10-22", () => {

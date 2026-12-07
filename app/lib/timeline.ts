@@ -1,6 +1,6 @@
 // Pure scroll-timeline math. `progress` (0..1) is the only input; nothing here touches React or the DOM.
 
-import { RUN_PROJECTS } from "../data/projects.ts";
+import { MORE_PROJECTS, RUN_PROJECTS } from "../data/projects.ts";
 
 export const WORLD_W = 1300;
 export const WORLD_H = 860;
@@ -13,6 +13,9 @@ const NODE_H = 76;
 const NODE_GAP = 110;
 /** Height of the node column, first card's top to last card's bottom. */
 const COLUMN_H = (NODE_COUNT - 1) * NODE_GAP + NODE_H;
+/** The "More work" card: a stack of collapsed nodes in the slot under the last node, when anything is unfeatured. */
+export const HAS_MORE = MORE_PROJECTS.length > 0;
+export const MORE_H = 60;
 export const CONTACT_START = 0.85;
 /** Each scene's share of the run: the span between the overview and the finish, split evenly. */
 export const SCN = (CONTACT_START - OVER) / SCENES.length;
@@ -40,6 +43,11 @@ export function local(t: number, start: number, duration: number): number {
 /** The column is centred on the trigger → Contact line (y 430), whatever the node count. */
 export function nodeTop(i: number): number {
   return 430 - COLUMN_H / 2 + i * NODE_GAP;
+}
+
+/** Top of the More work card: the next node slot down. */
+export function moreTop(): number {
+  return nodeTop(NODE_COUNT);
 }
 
 export function nodeCenter(i: number): Point {
@@ -85,8 +93,11 @@ export function fitScale(v: Viewport): number {
 /** Width of the phone jump-rail column; the camera frames everything left of it. */
 export const RAIL_W = 64;
 const PHONE_MAX_W = 640;
-/** Centre of the node column (world x 520..860): the phone overview's home. */
-const COLUMN: Point = { x: 690, y: 430 };
+/** What a phone overview frames: the node column, plus the More work card under it. */
+const FRAME_TOP = 430 - COLUMN_H / 2;
+const FRAME_BOTTOM = HAS_MORE ? moreTop() + MORE_H : 430 + COLUMN_H / 2;
+/** Centre of that frame (world x 520..860): the phone overview's home. */
+const COLUMN: Point = { x: 690, y: (FRAME_TOP + FRAME_BOTTOM) / 2 };
 
 export function camera(progress: number, v: Viewport): Camera {
   const s = sceneAt(progress);
@@ -95,7 +106,7 @@ export function camera(progress: number, v: Viewport): Camera {
   const fit = fitScale(v);
   // Desktop fits the whole graph. Phones frame the node column instead (trigger and Contact may crop at the
   // edges): fitting the full 1300-wide world would leave the labels ~4px.
-  const base = phone ? Math.min((v.h - 56) / (COLUMN_H + 44), (usable - 24) / 340) : fit;
+  const base = phone ? Math.min((v.h - 56) / (FRAME_BOTTOM - FRAME_TOP + 44), (usable - 24) / 340) : fit;
   const home = phone ? COLUMN : OVERVIEW;
   let focus = home;
   let scale = base;
