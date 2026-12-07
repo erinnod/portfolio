@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { MORE_PROJECTS, PROJECTS, RUN_PROJECTS, STATUS_TONE } from "./projects.ts";
 import { SCENES, statusLine, OVER } from "../lib/timeline.ts";
 
-test("five projects numbered 01–05", () => {
-  assert.deepEqual(PROJECTS.map((p) => p.no), ["01", "02", "03", "04", "05"]);
+test("nine projects numbered 01–09, featured first", () => {
+  assert.deepEqual(PROJECTS.map((p) => p.no), ["01", "02", "03", "04", "05", "06", "07", "08", "09"]);
 });
 
 test("only built work is on the canvas: the RAG assistant and multi-agent outreach are still on Erin's todo list", () => {
@@ -13,8 +13,9 @@ test("only built work is on the canvas: the RAG assistant and multi-agent outrea
 
 test("every featured project is one node in one scene; the rest are listed under More work", () => {
   assert.deepEqual([...SCENES.flat()].sort(), RUN_PROJECTS.map((_, i) => i));
-  assert.deepEqual(RUN_PROJECTS.map((p) => p.no), ["01", "02", "03", "04"]);
-  assert.deepEqual(MORE_PROJECTS.map((p) => p.no), ["05"]);
+  // Strongest production AI evidence first (Erin approved the order 2026-12-07).
+  assert.deepEqual(RUN_PROJECTS.map((p) => p.title), ["AI factory", "ASP.NET → Hono migration", "Sentinel", "AgentResearch", "Life-OS"]);
+  assert.deepEqual(MORE_PROJECTS.map((p) => p.no), ["06", "07", "08", "09"]);
 });
 
 test("the status line names each node by its own number", () => {
@@ -26,21 +27,47 @@ test("the canvas holds at most seven slots, the More work card included (an eigh
   assert.ok(slots <= 7, `${RUN_PROJECTS.length} featured + More work card`);
 });
 
-test("statuses match PRODUCT.md as of 2026-10-22", () => {
+test("statuses match Erin's vault as of 2026-12-07", () => {
   const byTitle = Object.fromEntries(PROJECTS.map((p) => [p.title, p.status]));
+  assert.equal(byTitle["AI factory"], "live");
+  assert.equal(byTitle["Sentinel"], "live");
+  assert.equal(byTitle["AgentResearch"], "live");
+  assert.equal(byTitle["Talus"], "live");
   assert.equal(byTitle["Figma → spec agent"], "shipped");
-  assert.equal(byTitle["Shopify product automation"], "live");
+  // Delivered, but the client no longer uses it (Work/portfolio.md), so it is no longer "live in production".
+  assert.equal(byTitle["Shopify product automation"], "shipped");
   assert.equal(byTitle["Life-OS"], "running");
   assert.equal(byTitle["ASP.NET → Hono migration"], "shipped");
   assert.equal(byTitle["Bench: eBay deal finder"], "running");
 });
 
-test("only public repos are linked (both old links were private and 404ed; bench was made public 2026-10-22)", () => {
-  assert.deepEqual(PROJECTS.flatMap((p) => (p.link ? [p.link.href] : [])), ["https://github.com/erinnod/bench"]);
+test("only public repos are linked (checked logged out 2026-12-07: bench is private again and 404s; the write-up repos load)", () => {
+  assert.deepEqual(PROJECTS.flatMap((p) => (p.link ? [p.link.href] : [])), [
+    "https://github.com/erinnod/aspnet-to-hono",
+    "https://github.com/erinnod/life-os-agent",
+    "https://github.com/erinnod/figma-spec-agent",
+    "https://github.com/erinnod/talus-app",
+  ]);
+});
+
+test("no client names, live app URLs or addresses anywhere on the page", () => {
+  for (const p of PROJECTS) {
+    const text = [p.title, p.via, p.summary, ...p.steps, ...(p.notes?.items ?? []), p.node?.title ?? "", p.node?.via ?? ""].join(" ");
+    assert.doesNotMatch(text, /workers\.dev|vercel\.app|ontarget|aquaforce|\d+\.\d+\.\d+\.\d+|Sharmans|Darwin|\bBase\b|simon/i, p.title);
+  }
+});
+
+test("AI factory carries the results from Erin's guide (verified 2026-12-07), and nothing that names a client", () => {
+  const f = PROJECTS.find((p) => p.title === "AI factory")!;
+  assert.equal(f.status, "live");
+  assert.match(f.summary, /12 jobs in 3 repositories/);
+  assert.match(f.summary, /8 of 10 tasks/);
+  assert.match(f.summary, /built it alone/);
+  assert.ok(f.notes && f.notes.items.some((n) => /development branch only/.test(n)), "the human gate");
 });
 
 test("Bench leads with the agent loop and keeps the setup off the page", () => {
-  const b = PROJECTS.find((p) => p.no === "05")!;
+  const b = PROJECTS.find((p) => p.title === "Bench: eBay deal finder")!;
   assert.equal(b.status, "running");
   assert.match(b.via, /OpenRouter/);
   assert.match(b.summary, /photos/);
@@ -83,7 +110,9 @@ test("Life-OS reflects Erin's write-up: always-on agent, scheduled jobs, one dai
   assert.equal(l.status, "running");
   assert.match(l.via, /Hermes Agent/);
   assert.match(l.summary, /Raspberry Pi 5/);
-  assert.match(l.summary, /18 scheduled jobs/);
+  // Figures from the vault, 2026-12-07: 245 notes, 28 jobs (W46 team brief); Erin confirmed it is still running.
+  assert.match(l.summary, /245-note/);
+  assert.match(l.summary, /28 scheduled jobs/);
   assert.match(l.summary, /06:00/);
   assert.match(l.summary, /since May 2026/);
   assert.ok(l.steps.length <= 5);

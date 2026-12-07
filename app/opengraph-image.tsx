@@ -1,11 +1,12 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { RUN_PROJECTS } from "./data/projects";
 
 // The link preview (LinkedIn, Slack, iMessage…): the canvas in miniature. The trigger node named Erin Nodland
-// is wired through three project nodes into the Contact output, on the dotted ground. Rendered at build time.
+// is wired through the first three run nodes into the Contact output, on the dotted ground. Rendered at build time.
 
-export const alt = "Erin Nodland: a workflow canvas wiring a trigger node through Shopify automation, ASP.NET → Hono and Life-OS into Get in touch";
+export const alt = `Erin Nodland: a workflow canvas wiring a trigger node through ${RUN_PROJECTS.slice(0, 3).map((p) => p.node?.title ?? p.title).join(", ")} into Get in touch`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,11 +16,8 @@ const C = {
 };
 
 const PORT = { x: 503, y: 300 };
-const NODES = [
-  { no: "02", title: "Shopify automation" },
-  { no: "03", title: "ASP.NET → Hono" },
-  { no: "04", title: "Life-OS" },
-].map((n, i) => ({ ...n, y: 150 + i * 126 }));
+// The first three run nodes, so the preview always shows the current top of the run.
+const NODES = RUN_PROJECTS.slice(0, 3).map((p, i) => ({ no: p.no, title: p.node?.title ?? p.title, y: 150 + i * 126 }));
 const NODE_X = 580, NODE_W = 362, NODE_H = 78;
 const OUT = { x: 984, y: 255, w: 192, h: 90 };
 // The canvas's dot grid, drawn as circles (the renderer ignores CSS radial-gradient backgrounds).
