@@ -12,7 +12,7 @@ const hanken = Hanken_Grotesk({
 
 const TITLE = "Erin Nodland · AI workflows that ship";
 const DESCRIPTION =
-  "Software developer at Shoothill building AI agents and automation workflows that run in production.";
+  "AI engineer at Shoothill building AI agents and automation workflows that run in production.";
 
 export const metadata: Metadata = {
   // Link previews need absolute URLs. Vercel names the production domain, so a custom domain is picked up as-is.

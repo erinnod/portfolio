@@ -1,5 +1,6 @@
 import CopyEmailLink from "../CopyEmailLink";
-import { GITHUB, LINKEDIN, MORE_PROJECTS, RUN_PROJECTS } from "../../data/projects";
+import AvailableDot from "../AvailableDot";
+import { AVAILABILITY, GITHUB, LINKEDIN, MORE_PROJECTS, ROLE, RUN_PROJECTS } from "../../data/projects";
 import { local } from "../../lib/timeline";
 
 const n = RUN_PROJECTS.length;
@@ -35,7 +36,16 @@ export default function FinishContent({ t, inStage = false, idPrefix = "" }: { t
           <h2 id={`${idPrefix}finish-title`} className="max-w-[12ch] text-[clamp(40px,8vw,96px)] font-black leading-[0.9] tracking-[-0.04em] text-balance">
             Got a process that should run itself?
           </h2>
-          <div className="mt-10 flex flex-wrap gap-3">
+          {/* Phones: role, then availability on its own line (no orphaned separator). */}
+          <p className="mt-6 flex flex-col items-start gap-1.5 text-[clamp(16px,1.6vw,20px)] font-bold sm:flex-row sm:items-center sm:gap-3">
+            <span>{ROLE}</span>
+            <span aria-hidden="true" className="hidden opacity-60 sm:inline">·</span>
+            <span className="inline-flex items-center gap-2.5">
+              <AvailableDot onOrange />
+              {AVAILABILITY}
+            </span>
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={LINKEDIN}
               className="inline-flex min-h-14 items-center rounded-xl bg-ink px-6 text-[15px] font-extrabold text-paper hover:bg-paper hover:text-signal-ink sm:text-[17px]"

@@ -34,8 +34,12 @@ export function emailAddress(): string {
 }
 export const GITHUB = "https://github.com/erinnod";
 export const LINKEDIN = "https://www.linkedin.com/in/erin-nodland/";
-export const PITCH =
-  "AI engineer at Shoothill. I build AI workflows that are still running after the demo ends.";
+export const ROLE = "AI engineer at Shoothill";
+/** Kept soft on purpose: the site is public, so it invites a chat rather than announcing a job hunt. */
+export const AVAILABILITY = "Open to a chat about AI automation";
+/** The toolbar's short form of AVAILABILITY, where space is tight. */
+export const AVAILABILITY_SHORT = "Open to a chat";
+export const PITCH = `${ROLE}. I build AI workflows that are still running after the demo ends.`;
 
 export const STATUS_LABEL: Record<ProjectStatus, string> = {
   shipped: "Shipped",

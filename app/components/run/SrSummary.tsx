@@ -1,4 +1,4 @@
-import { EMAIL_DISPLAY, GITHUB, LINKEDIN, RUN_PROJECTS, STATUS_LABEL } from "../../data/projects";
+import { AVAILABILITY, EMAIL_DISPLAY, GITHUB, LINKEDIN, ROLE, RUN_PROJECTS, STATUS_LABEL } from "../../data/projects";
 
 // Screen-reader copy of every project, so nothing depends on scroll position.
 export default function SrSummary() {
@@ -22,7 +22,7 @@ export default function SrSummary() {
         ))}
       </ol>
       <h2>Contact</h2>
-      <p>Open to AI roles, project work or a chat. Email {EMAIL_DISPLAY}.</p>
+      <p>{ROLE}. {AVAILABILITY}. Email {EMAIL_DISPLAY}.</p>
       <a href={LINKEDIN} tabIndex={-1}>Message me on LinkedIn</a>
       <a href={GITHUB} tabIndex={-1}>My GitHub</a>
     </div>
