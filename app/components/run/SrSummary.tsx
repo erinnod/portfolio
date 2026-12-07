@@ -1,4 +1,4 @@
-import { EMAIL_DISPLAY, GITHUB, LINKEDIN, PROJECTS, STATUS_LABEL } from "../../data/projects";
+import { EMAIL_DISPLAY, GITHUB, LINKEDIN, RUN_PROJECTS, STATUS_LABEL } from "../../data/projects";
 
 // Screen-reader copy of every project, so nothing depends on scroll position.
 export default function SrSummary() {
@@ -6,7 +6,7 @@ export default function SrSummary() {
     <div className="sr-only">
       <h2>Projects</h2>
       <ol>
-        {PROJECTS.map((p) => (
+        {RUN_PROJECTS.map((p) => (
           <li key={p.no}>
             <h3>{p.title}</h3>
             <p>{STATUS_LABEL[p.status]}. {p.summary}</p>

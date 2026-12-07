@@ -1,8 +1,10 @@
 import CopyEmailLink from "../CopyEmailLink";
-import { GITHUB, LINKEDIN } from "../../data/projects";
+import { GITHUB, LINKEDIN, MORE_PROJECTS, RUN_PROJECTS } from "../../data/projects";
 import { local } from "../../lib/timeline";
 
-const WIRE_YS = [14, 38, 62, 86];
+const n = RUN_PROJECTS.length;
+/** One wire per run project, spread over 14..86 of the frame's height. */
+const WIRE_YS = RUN_PROJECTS.map((_, k) => (n === 1 ? 50 : 14 + (72 * k) / (n - 1)));
 
 /** The Contact node, opened: its frame, and (from sm up) one wire per project landing in its input port. */
 function OutputFrame({ a }: { a: number }) {
@@ -48,6 +50,11 @@ export default function FinishContent({ t, inStage = false, idPrefix = "" }: { t
             </a>
             <CopyEmailLink className="min-h-14 max-w-full cursor-pointer rounded-xl border-2 border-paper px-5 text-left text-[15px] font-extrabold text-paper hover:bg-paper hover:text-ink sm:px-6 sm:text-[17px]" />
           </div>
+          {MORE_PROJECTS.length > 0 && (
+            <a href="#more-work" className="mt-6 inline-flex min-h-11 items-center text-[15px] font-bold text-paper underline underline-offset-4 hover:no-underline">
+              More work ↓
+            </a>
+          )}
         </div>
       </div>
     </div>

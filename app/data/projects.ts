@@ -21,6 +21,8 @@ export interface Project {
   notes?: { title: string; items: readonly string[] };
   /** Shorter label/stack for the graph's node card, where each must fit one line; the panel shows the full ones. */
   node?: { title?: string; via?: string };
+  /** Runs as a node on the canvas. The canvas holds at most 7; everything else is listed under "More work". */
+  featured?: true;
 }
 
 const EMAIL_USER = "noderin1";
@@ -54,6 +56,7 @@ export const STATUS_TONE: Record<ProjectStatus, StatusTone> = {
 export const PROJECTS: readonly Project[] = [
   {
     no: "01",
+    featured: true,
     title: "Figma → spec agent",
     via: "Claude Code · Figma MCP",
     status: "shipped",
@@ -69,6 +72,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     no: "02",
+    featured: true,
     title: "Shopify product automation",
     via: "n8n · LLM · Shopify Admin API",
     node: { title: "Shopify automation" },
@@ -80,6 +84,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     no: "03",
+    featured: true,
     title: "ASP.NET → Hono migration",
     via: "Hono · Cloudflare Workers · Postgres (Neon) · Drizzle",
     node: { title: "ASP.NET → Hono", via: "Hono · Workers · Postgres · Drizzle" },
@@ -90,6 +95,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     no: "04",
+    featured: true,
     title: "Life-OS",
     via: "Hermes Agent · Python · OpenRouter · Obsidian · Telegram",
     node: { via: "Hermes Agent · Python · Pi 5" },
@@ -126,3 +132,8 @@ export const PROJECTS: readonly Project[] = [
     },
   },
 ];
+
+/** The run's nodes, in order: index i here is node i on the canvas and in `SCENES`. */
+export const RUN_PROJECTS: readonly Project[] = PROJECTS.filter((p) => p.featured);
+/** Listed under the run, with a preview, instead of taking a node. */
+export const MORE_PROJECTS: readonly Project[] = PROJECTS.filter((p) => !p.featured);

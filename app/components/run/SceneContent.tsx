@@ -1,19 +1,19 @@
 import Image from "next/image";
 import {
-  PROJECTS, STATUS_LABEL, STATUS_TONE, type Project, type ProjectStatus, type StatusTone,
+  RUN_PROJECTS, STATUS_LABEL, STATUS_TONE, type Project, type ProjectStatus, type StatusTone,
 } from "../../data/projects";
 import { SCENES, local } from "../../lib/timeline";
 import { N8N_WORKFLOW } from "../../data/n8nWorkflow";
 import N8nWorkflowFigure from "./N8nWorkflowFigure";
 
-const TONE_TEXT: Record<StatusTone, string> = { ok: "text-ok-ink", wip: "text-wip-ink", muted: "text-muted" };
+export const TONE_TEXT: Record<StatusTone, string> = { ok: "text-ok-ink", wip: "text-wip-ink", muted: "text-muted" };
 
 const NBSP = String.fromCharCode(160);
 const TITLE = "text-[clamp(34px,6.4vw,96px)] font-black leading-[0.92] tracking-[-0.04em] text-balance";
 const SUMMARY = "mt-4 max-w-[48ch] text-[clamp(15px,1.35vw,19px)] leading-relaxed text-ink-2 sm:mt-6";
 
 /** The node's own state mark, the same vocabulary as the graph's node cards. */
-function StatusMark({ status }: { status: ProjectStatus }) {
+export function StatusMark({ status }: { status: ProjectStatus }) {
   if (status === "shipped" || status === "live") {
     return (
       <svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true" className="shrink-0">
@@ -211,7 +211,7 @@ export default function SceneContent({
     : "px-[clamp(20px,6vw,96px)] py-[clamp(28px,7vh,80px)]";
   return (
     <div className={`grid h-full grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] content-center-safe gap-[clamp(16px,4vw,64px)] ${pad}`}>
-      <Solo project={PROJECTS[ids[0]]} t={t} headingId={headingId} inStage={inStage} />
+      <Solo project={RUN_PROJECTS[ids[0]]} t={t} headingId={headingId} inStage={inStage} />
     </div>
   );
 }

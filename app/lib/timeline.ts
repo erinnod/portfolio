@@ -1,11 +1,13 @@
 // Pure scroll-timeline math. `progress` (0..1) is the only input; nothing here touches React or the DOM.
 
+import { RUN_PROJECTS } from "../data/projects.ts";
+
 export const WORLD_W = 1300;
 export const WORLD_H = 860;
 export const INTRO = 0.08;
 export const OVER = 0.15;
 /** One scene per project. A scene may hold several ids; the camera and status line handle groups. */
-export const SCENES: readonly (readonly number[])[] = [[0], [1], [2], [3], [4]];
+export const SCENES: readonly (readonly number[])[] = RUN_PROJECTS.map((_, i) => [i]);
 const NODE_COUNT = SCENES.flat().length;
 const NODE_H = 76;
 const NODE_GAP = 110;
@@ -206,7 +208,8 @@ export function railIndex(progress: number): number {
   return 0;
 }
 
-const pad = (i: number) => String(i + 1).padStart(2, "0");
+/** The node's own number: once a project leaves the run, run index + 1 no longer matches it. */
+const pad = (i: number) => RUN_PROJECTS[i].no;
 
 export function statusLine(progress: number): string {
   const s = sceneAt(progress);

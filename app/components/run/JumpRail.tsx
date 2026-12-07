@@ -1,12 +1,12 @@
-import { PROJECTS } from "../../data/projects";
+import { RUN_PROJECTS } from "../../data/projects";
 import { SCENES, finishOpen, railIndex, railTargets } from "../../lib/timeline";
 
 const LABELS = [
   "Start",
   ...SCENES.map((ids) =>
     ids.length === 1
-      ? `${PROJECTS[ids[0]].no} ${PROJECTS[ids[0]].title}`
-      : `${PROJECTS[ids[0]].no}–${PROJECTS[ids[ids.length - 1]].no} More workflows`,
+      ? `${RUN_PROJECTS[ids[0]].no} ${RUN_PROJECTS[ids[0]].title}`
+      : `${RUN_PROJECTS[ids[0]].no}–${RUN_PROJECTS[ids[ids.length - 1]].no} More workflows`,
   ),
   "Contact",
 ];

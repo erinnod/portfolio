@@ -1,5 +1,5 @@
 import NodeCard from "./NodeCard";
-import { PROJECTS } from "../../data/projects";
+import { RUN_PROJECTS } from "../../data/projects";
 import {
   WORLD_H, WORLD_W, activeIds, beadAt, contactLit, inWirePath, inWireProgress,
   nodeState, outWirePath, wireProgress, type Camera,
@@ -56,10 +56,10 @@ export default function Graph({
       style={{ width: WORLD_W, height: WORLD_H, transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.scale})` }}
     >
       <svg aria-hidden="true" width={WORLD_W} height={WORLD_H} viewBox={`0 0 ${WORLD_W} ${WORLD_H}`} className="absolute inset-0 overflow-visible">
-        {PROJECTS.map((p, i) => (
+        {RUN_PROJECTS.map((p, i) => (
           <Wire key={`out-${p.no}`} d={outWirePath(i)} drawn={wireProgress(i, progress)} />
         ))}
-        {PROJECTS.map((p, i) => (
+        {RUN_PROJECTS.map((p, i) => (
           <Wire key={`in-${p.no}`} d={inWirePath(i)} drawn={into} />
         ))}
       </svg>
@@ -71,7 +71,7 @@ export default function Graph({
         <span className="port-ring absolute -right-2.25 top-12.75 h-4.5 w-4.5 rounded-full border-2 border-signal" />
       </div>
 
-      {PROJECTS.map((p, i) => (
+      {RUN_PROJECTS.map((p, i) => (
         <NodeCard
           key={p.no}
           project={p}

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { PROJECTS, STATUS_TONE } from "./projects.ts";
-import { SCENES } from "../lib/timeline.ts";
+import { MORE_PROJECTS, PROJECTS, RUN_PROJECTS, STATUS_TONE } from "./projects.ts";
+import { SCENES, statusLine, OVER } from "../lib/timeline.ts";
 
 test("five projects numbered 01–05", () => {
   assert.deepEqual(PROJECTS.map((p) => p.no), ["01", "02", "03", "04", "05"]);
@@ -11,8 +11,18 @@ test("only built work is on the canvas: the RAG assistant and multi-agent outrea
   for (const p of PROJECTS) assert.doesNotMatch(`${p.title} ${p.summary}`, /RAG|outreach|multi-agent/i, p.title);
 });
 
-test("every project appears in exactly one scene", () => {
-  assert.deepEqual([...SCENES.flat()].sort(), [0, 1, 2, 3, 4]);
+test("every featured project is one node in one scene; the rest are listed under More work", () => {
+  assert.deepEqual([...SCENES.flat()].sort(), RUN_PROJECTS.map((_, i) => i));
+  assert.deepEqual(RUN_PROJECTS.map((p) => p.no), ["01", "02", "03", "04"]);
+  assert.deepEqual(MORE_PROJECTS.map((p) => p.no), ["05"]);
+});
+
+test("the status line names each node by its own number", () => {
+  assert.equal(statusLine(OVER), `Executing node ${RUN_PROJECTS[0].no}`);
+});
+
+test("the canvas holds at most seven nodes (an eighth runs off the 860-high world)", () => {
+  assert.ok(RUN_PROJECTS.length <= 7, `${RUN_PROJECTS.length} featured`);
 });
 
 test("statuses match PRODUCT.md as of 2026-10-22", () => {
